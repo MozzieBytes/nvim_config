@@ -21,6 +21,18 @@ The exception to this is language-servers, which are expected to be installed ex
 
 This approach allows this configuration to run on systems that don't utilize Nix.
 
+### Go development
+
+Go tooling is not bundled in the Neovim wrapper. When using the Go IDE features, launch Neovim from the project's dev shell or dev container and provide the Go toolchain and the tools used by the config:
+
+- `go` for running, building, and testing Go projects
+- `gopls` for Go language-server support
+- `goimports` for formatting Go files on save
+- `golangci-lint` for the configured Go lint command
+- `dlv` when using Go debugging
+
+`go.nvim` also offers optional helper commands such as code generation and test scaffolding. Its `update_all_sync()` build hook can install those helpers; alternatively, add the desired tools to the calling project's dev environment.
+
 ## Local Development
 
 This project is set up to be developed with the attached [nix flake](./flake.nix), and [direnv](https://direnv.net/).

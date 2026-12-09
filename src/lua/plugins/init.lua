@@ -11,6 +11,14 @@ if not (vim.uv or vim.loop).fs_stat(lazypath) then
 end
 vim.opt.rtp:prepend(lazypath)
 
+local source = debug.getinfo(1, "S").source:sub(2)
+local config_dir = vim.fn.fnamemodify(source, ":p:h:h:h")
+
 require("lazy").setup("plugins.configs", {
   lockfile = "~/.config/lazy.lock",
+  performance = {
+    rtp = {
+      paths = { config_dir },
+    },
+  },
 })

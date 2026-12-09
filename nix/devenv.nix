@@ -4,6 +4,7 @@
   imports = with inputs; [
     treefmt-nix.flakeModule
     git-hooks.flakeModule
+    wrapper-modules.flakeModules.wrappers
   ];
   systems = [
     "x86_64-linux"
@@ -30,11 +31,8 @@
     };
     devShells.default = pkgs.mkShell {
       buildInputs = with pkgs; [
-        (pkgs.writeShellScriptBin "vim" ''exec ${pkgs.neovim}/bin/nvim "$@"'')
-        neovim
         lua
         lua-language-server
-        tree-sitter
         nil
       ];
       packages = config.pre-commit.settings.enabledPackages;

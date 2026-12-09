@@ -30,12 +30,4 @@ return {
       },
     },
   },
-  {
-    "nickjvandyke/opencode.nvim",
-    version = "*",
-    config = function()
-      ---@diagnostic disable-next-line: undefined-global
-      vim.o.autoread = true
-    end,
-  },
 }
